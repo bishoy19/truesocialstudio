@@ -23,6 +23,7 @@ import {
   snapshotSchema as backendSnapshotSchema,
   summarizeMix as backendSummarizeMix,
 } from "../backend/src/services/snapshots/snapshotService.js";
+import { verifySnapshotOriginAndType } from "../backend/src/middleware/snapshotSecurity.js";
 
 const valid = {
   alias: "Signal study",
@@ -99,4 +100,45 @@ test("frontend and backend seed and summarize parity", () => {
   assert.deepEqual(channels, backendChannels);
   assert.deepEqual(notes, backendNotes);
   assert.deepEqual(summarize({ 1: 25, 2: 25, 3: 50 }), backendSummarizeMix({ 1: 25, 2: 25, 3: 50 }));
+});
+
+test("snapshot origin middleware accepts configured and Vite dev origins and rejects missing/foreign origins", () => {
+  const middleware = verifySnapshotOriginAndType(3031);
+  const runMiddleware = (origin) => {
+    let statusCode = null;
+    let body = null;
+    let nextCalled = false;
+    const req = {
+      headers: origin === undefined ? {} : { origin },
+      is: (type) => type === "application/json",
+    };
+    const res = {
+      status(code) {
+        statusCode = code;
+        return this;
+      },
+      json(payload) {
+        body = payload;
+        return this;
+      },
+    };
+    middleware(req, res, () => {
+      nextCalled = true;
+    });
+    return { statusCode, body, nextCalled };
+  };
+
+  assert.equal(runMiddleware("http://localhost:5173").nextCalled, true);
+  assert.equal(runMiddleware("http://127.0.0.1:5173").nextCalled, true);
+  assert.equal(runMiddleware("http://127.0.0.1:3031").nextCalled, true);
+  assert.deepEqual(runMiddleware(undefined), {
+    statusCode: 403,
+    body: { error: "Origin rejected" },
+    nextCalled: false,
+  });
+  assert.deepEqual(runMiddleware("https://evil.example"), {
+    statusCode: 403,
+    body: { error: "Origin rejected" },
+    nextCalled: false,
+  });
 });

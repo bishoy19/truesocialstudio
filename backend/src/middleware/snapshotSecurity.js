@@ -6,11 +6,32 @@ const consumeSnapshotAttempt = createRateLimiter({
   maxKeys: 1000,
 });
 
-/** Enforces same-origin and strict JSON Content-Type for snapshot creation. */
+/** Builds the set of allowed request origins for snapshot creation. */
+function buildAllowedOrigins(port) {
+  const envOrigins = String(process.env.APP_ORIGIN || "")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+
+  const origins = new Set([
+    ...envOrigins,
+    `http://127.0.0.1:${port}`,
+    `http://localhost:${port}`,
+  ]);
+
+  if (process.env.NODE_ENV !== "production") {
+    origins.add("http://localhost:5173");
+    origins.add("http://127.0.0.1:5173");
+  }
+
+  return origins;
+}
+
+/** Enforces same-origin (plus Vite dev origins in non-production) and strict JSON Content-Type. */
 export function verifySnapshotOriginAndType(port) {
   return function snapshotOriginAndTypeGuard(req, res, next) {
-    const expectedOrigin = process.env.APP_ORIGIN || "http://127.0.0.1:" + port;
-    if (req.headers.origin !== expectedOrigin) {
+    const allowedOrigins = buildAllowedOrigins(port);
+    if (!req.headers.origin || !allowedOrigins.has(req.headers.origin)) {
       return res.status(403).json({ error: "Origin rejected" });
     }
     if (!req.is("application/json")) {
