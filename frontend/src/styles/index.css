@@ -1,0 +1,318 @@
+@import "tailwindcss";
+
+@theme {
+  --color-studio-bg: #10120f;
+  --color-studio-tinted: #191d16;
+  --color-studio-surface: #171c13;
+  --color-studio-panel: #20271a;
+  --color-studio-channel: #191f15;
+  --color-studio-input: #131b0e;
+  --color-studio-footer: #192112;
+  --color-studio-feature: #202719;
+  --color-studio-pill: #1b2115;
+  --color-studio-drawer: #1b2415;
+  --color-brand: #c4f468;
+  --color-brand-hover: #dcffa0;
+  --color-brand-ink: #151c0b;
+  --color-studio-text: #f3f4eb;
+  --color-studio-lead: #bfc5b8;
+  --color-studio-muted: #afb4a8;
+  --color-studio-fine: #98a18f;
+  --color-studio-border: #30352a;
+  --color-studio-border-soft: #3d4a31;
+  --color-studio-border-strong: #526442;
+  --color-studio-error: #ffb39b;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    accent-color: var(--color-brand);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-studio-bg);
+    color: var(--color-studio-text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  ::selection {
+    background: var(--color-brand);
+    color: var(--color-brand-ink);
+  }
+
+  button,
+  a,
+  input,
+  select,
+  summary {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid #c2ef68;
+    outline-offset: 5px;
+  }
+
+  em {
+    font-style: normal;
+    color: var(--color-brand);
+  }
+
+  select {
+    color-scheme: dark;
+  }
+
+  input:not([type="range"]):not([type="checkbox"]):user-invalid {
+    border-color: var(--color-studio-error);
+  }
+
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    background: rgb(10 14 8 / 78%);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+@layer components {
+  .art {
+    position: relative;
+    isolation: isolate;
+    aspect-ratio: 1.16;
+    background: #23291b;
+    overflow: hidden;
+    border-radius: 18px;
+    --accent: #c4f468;
+  }
+
+  .art i {
+    position: absolute;
+    display: block;
+    z-index: -1;
+  }
+
+  .art span {
+    position: absolute;
+    bottom: 28px;
+    left: 26px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #11170d;
+    background: var(--accent);
+    padding: 6px 10px;
+  }
+
+  .art > b {
+    position: absolute;
+    right: 25px;
+    top: 14px;
+    color: var(--accent);
+    font-size: 45px;
+    font-weight: 400;
+  }
+
+  .orbit i:nth-child(1) {
+    width: 65%;
+    height: 65%;
+    border: 36px solid var(--accent);
+    border-radius: 50%;
+    top: 12%;
+    left: 10%;
+    transform: rotate(-25deg) skew(-15deg);
+  }
+
+  .orbit i:nth-child(2) {
+    width: 120%;
+    height: 19%;
+    background: #121a0c;
+    left: -10%;
+    top: 39%;
+    transform: rotate(-35deg);
+    box-shadow: 0 0 0 2px #7c9162;
+  }
+
+  .orbit i:nth-child(3) {
+    width: 65px;
+    height: 65px;
+    background: var(--accent);
+    border-radius: 50%;
+    bottom: 20%;
+    right: 13%;
+    box-shadow: 0 0 50px #c4f46830;
+  }
+
+  .grid-art {
+    background: #27252e;
+  }
+
+  .grid-art i:nth-child(1) {
+    background:
+      repeating-linear-gradient(90deg, transparent 0 38px, #ffffff17 39px 40px),
+      repeating-linear-gradient(0deg, transparent 0 38px, #ffffff17 39px 40px);
+    inset: 0;
+  }
+
+  .grid-art i:nth-child(2) {
+    width: 48%;
+    height: 48%;
+    background: var(--accent);
+    left: 15%;
+    top: 17%;
+    border-radius: 45% 12% 45% 12%;
+    transform: rotate(20deg);
+    box-shadow: 65px 50px 0 -15px #ffffff50;
+  }
+
+  .grid-art i:nth-child(3) {
+    width: 80px;
+    height: 80px;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    right: 15%;
+    bottom: 20%;
+  }
+
+  .ribbon {
+    background: #31251d;
+  }
+
+  .ribbon i:nth-child(1) {
+    width: 40%;
+    height: 160%;
+    background: var(--accent);
+    top: -30%;
+    left: 20%;
+    transform: rotate(35deg);
+    border-radius: 50%;
+  }
+
+  .ribbon i:nth-child(2) {
+    width: 30%;
+    height: 140%;
+    background: #402d25;
+    top: -25%;
+    left: 45%;
+    transform: rotate(35deg);
+    border-radius: 50%;
+  }
+
+  .ribbon i:nth-child(3) {
+    width: 50%;
+    height: 30%;
+    background: var(--accent);
+    left: 40%;
+    top: 40%;
+    transform: rotate(-35deg);
+    border-radius: 50%;
+  }
+
+  .hero-art {
+    aspect-ratio: 1;
+    background: radial-gradient(ellipse at 65% 20%, #334820, #171e12 70%);
+    border-radius: 48% 48% 24px 24px;
+    border: 1px solid #3e4d31;
+  }
+
+  .hero-art i:nth-child(1) {
+    border-width: 48px;
+    top: 18%;
+    left: 14%;
+    transform: rotate(-35deg) skew(-15deg);
+    width: 70%;
+    height: 62%;
+  }
+
+  .hero-art span {
+    bottom: 40px;
+    left: 40px;
+  }
+
+  @media (max-width: 760px) {
+    .art {
+      aspect-ratio: 1.12;
+    }
+
+    .hero-art i:nth-child(1) {
+      border-width: 35px;
+    }
+
+    .hero-art span {
+      left: 20px;
+      bottom: 30px;
+      font-size: 8px;
+    }
+  }
+}
+
+/* Progressive enhancement fallback for browsers lacking CSS accent-color */
+@supports not (accent-color: #c4f468) {
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+  }
+
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+    background: #3c4932;
+    border-radius: 4px;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    margin-top: -5px;
+    border-radius: 50%;
+    background: #c4f468;
+  }
+
+  input[type="range"]::-moz-range-track {
+    height: 6px;
+    background: #3c4932;
+    border-radius: 4px;
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border: 0;
+    border-radius: 50%;
+    background: #c4f468;
+  }
+}

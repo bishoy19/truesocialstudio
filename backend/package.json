@@ -1,0 +1,17 @@
+{
+  "name": "truesocialstudio-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=../.env --env-file-if-exists=.env src/index.js",
+    "start": "node --env-file-if-exists=../.env --env-file-if-exists=.env src/index.js",
+    "db:setup": "node --env-file-if-exists=../.env --env-file-if-exists=.env src/scripts/setup.js"
+  },
+  "dependencies": {
+    "express": "5.2.1",
+    "mysql2": "3.24.6",
+    "sequelize": "6.37.8",
+    "zod": "^4.3.6"
+  }
+}
